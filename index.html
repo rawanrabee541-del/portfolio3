@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر القهوة المختصة</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <style>
+        /* CSS - التصميم */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #c4a484; /* اللون الافتراضي */
+            transition: background 0.6s ease;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+            height: 100%;
+            position: relative;
+        }
+
+        /* التنقل */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: #3e2723;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li { margin-left: 30px; }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #3e2723;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        /* القسم الرئيسي */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70vh;
+            position: relative;
+        }
+
+        /* كلمة خلفية ضخمة */
+        .bg-text {
+            position: absolute;
+            font-size: 18vw;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.15);
+            z-index: 1;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .details {
+            z-index: 2;
+            max-width: 450px;
+        }
+
+        .details h2 {
+            font-size: 4rem;
+            color: #3e2723;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .details p {
+            font-size: 1rem;
+            color: #5d4037;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #3e2723;
+            margin-bottom: 30px;
+        }
+
+        .buy-btn {
+            padding: 15px 40px;
+            background: #3e2723;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover { background: #5d4037; transform: scale(1.05); }
+
+        /* صورة المنتج */
+        .image-box {
+            z-index: 2;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .coffee-img {
+            width: 100%;
+            max-width: 500px;
+            filter: drop-shadow(30px 30px 50px rgba(0,0,0,0.2));
+            transition: transform 0.5s ease, opacity 0.3s ease;
+        }
+
+        /* نقاط التحكم */
+        .slider-nav {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(62, 39, 35, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: #3e2723;
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        /* حركة طفو للصورة */
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-anim { animation: floating 4s ease-in-out infinite; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <div class="logo">COFFEE.</div>
+            <ul>
+                <li><a href="#">الأنواع</a></li>
+                <li><a href="#">العروض</a></li>
+                <li><a href="#">الفروع</a></li>
+            </ul>
+        </nav>
+
+        <main class="hero">
+            <h1 class="bg-text" id="bgText">COFFEE</h1>
+            
+            <div class="details">
+                <h2 id="title">Classic<br>Espresso</h2>
+                <p id="desc">استمتع بمذاق القهوة الغني المستخلص من أجود المحاصيل العالمية، محمصة خصيصاً لعشاق الكلاسيكية.</p>
+                <div class="price" id="price">$12.00</div>
+                <button class="buy-btn">اطلب الآن</button>
+            </div>
+
+            <div class="image-box">
+                <img src="https://www.pngall.com/wp-content/uploads/4/Coffee-Cup-PNG.png" alt="Coffee" class="coffee-img floating-anim" id="mainImg">
+            </div>
+        </main>
+
+        <div class="slider-nav">
+            <span class="dot active" onclick="changeProduct(0)"></span>
+            <span class="dot" onclick="changeProduct(1)"></span>
+            <span class="dot" onclick="changeProduct(2)"></span>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript - البيانات والتفاعلات
+        const products = [
+            {
+                title: "Classic<br>Espresso",
+                desc: "استمتع بمذاق القهوة الغني المستخلص من أجود المحاصيل العالمية، محمصة خصيصاً لعشاق الكلاسيكية.",
+                price: "$12.00",
+                img: "",
+                bg: "#c4a484"
+            },
+            {
+                title: "Ice<br>Caramel",
+                desc: "مزيج منعش من الكراميل المملح مع الحليب البارد وقهوة الإسبريسو القوية لإحساس بالانتعاش.",
+                price: "$15.50",
+                img: "https://www.pngall.com/wp-content/uploads/2016/05/Coffee-PNG-File.png",
+                bg: "#8d6e63"
+            },
+            {
+                title: "Dark<br>Mocha",
+                desc: "لعشاق الشوكولاتة الداكنة، مزيج متناغم بين الكاكاو الفاخر وحبوب القهوة المحمصة بعناية.",
+                price: "$14.00",
+                img: "https://www.pngall.com/wp-content/uploads/2016/05/Coffee-Free-Download-PNG.png",
+                bg: "#4e342e"
+            }
+        ];
+
+        function changeProduct(index) {
+            const p = products[index];
+
+            // تغيير لون الخلفية
+            document.body.style.backgroundColor = p.bg;
+
+            // حركات انتقالية ناعمة باستخدام GSAP
+            gsap.to(".details", { opacity: 0, x: 50, duration: 0.3, onComplete: () => {
+                document.getElementById('title').innerHTML = p.title;
+                document.getElementById('desc').innerText = p.desc;
+                document.getElementById('price').innerText = p.price;
+                gsap.to(".details", { opacity: 1, x: 0, duration: 0.5 });
+            }});
+
+            gsap.to("#mainImg", { opacity: 0, scale: 0.8, duration: 0.3, onComplete: () => {
+                document.getElementById('mainImg').src = p.img;
+                gsap.to("#mainImg", { opacity: 1, scale: 1, duration: 0.5 });
+            }});
+
+            // تحديث النقاط
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach(d => d.classList.remove('active'));
+            dots[index].classList.add('active');
+        }
+
+        // حركة الدخول الأولى عند فتح الموقع
+        window.onload = () => {
+            gsap.from(".logo", { y: -50, opacity: 0, duration: 1 });
+            gsap.from(".details", { x: 100, opacity: 0, duration: 1, delay: 0.3 });
+            gsap.from(".image-box", { scale: 0, opacity: 0, duration: 1.2, delay: 0.5 });
+            gsap.from(".bg-text", { opacity: 0, duration: 2, delay: 1 });
+        };
+    </script>
+</body>
+</html>
